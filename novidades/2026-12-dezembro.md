@@ -1,6 +1,6 @@
 ---
 description: >-
-  Nova aba Equipe com acessos e avisos por pessoa, papel Atendente, contagem no cardápio e link renovado após 6 h.
+  Módulo novo de Reservas de mesa com página pública para clientes, sinal por PIX online e bot que responde só com o link.
 icon: sparkles
 ---
 
@@ -10,85 +10,80 @@ icon: sparkles
 
 | Novidade | Onde aparece |
 | --- | --- |
-| Equipe: acessos e avisos por pessoa; papel Atendente; contagem no cardápio; link renovado após 6 h | Configurações → Equipe; Mesas e Comandas → Cardápio |
+| Reservas de mesa: página, sinal por PIX e bot que só manda o link | Painel → Reservas; cd.pedita.vip/<loja>/reservas |
 
 ***
 
-## Equipe: acessos e avisos por pessoa; papel Atendente; contagem no cardápio; link renovado após 6 h
+## Reservas de mesa: página, sinal por PIX e bot que só manda o link
 
-Agora a gestão da equipe ficou mais detalhada e segura para você, proprietário da loja. Você pode controlar os acessos e avisos de cada membro da equipe individualmente, além de contar com um novo papel "Atendente" para facilitar a organização. Também há melhorias no cardápio e no link do cardápio para o cliente.
+Agora você pode aceitar reservas de mesa com um módulo novo e completo. Seus clientes acessam uma página pública para escolher dia, horário e informar os dados, com sinal opcional por PIX online. No painel da loja, você gerencia a agenda do dia, aprova reservas grandes, senta clientes, cancela e marca quem não veio. Também pode configurar turnos, lotação, sinal, lembrete e integração com Google Agenda.
 
 | | |
 | --- | --- |
-| **Para quem** | dono, gerente (visualização restrita) |
-| **Onde fica** | **Configurações** → **Equipe**; **Mesas e Comandas** → **Cardápio** |
-| **Precisa ligar?** | Não, já vem ligado. |
+| **Para quem** | dono, gerente, caixa, cliente |
+| **Onde fica** | **Painel** → **Reservas** (Agenda e Configurações); página pública no navegador em cd.pedita.vip/<loja>/reservas |
+| **Precisa ligar?** | Sim: ative o módulo em Configurações da plataforma e configure as variáveis de ambiente para o PIX e Google Agenda |
 
 ### Como usar
 
 {% stepper %}
 {% step %}
-### Abrir a lista da equipe
+### Abrir a agenda do dia
 
-Vá em **Configurações** e clique na aba **Equipe** (aparece ativa só para o proprietário; para o gerente aparece desativada com o motivo).
+No painel da loja, vá em **Reservas** → aba **Agenda**.
 
-Você verá a lista de membros da equipe com o papel, WhatsApp para avisos, acessos, avisos recebidos e situação (ativo ou inativo).
+Você verá a lista de reservas do dia, com horários, nomes, número de pessoas, status e sinal pago.
 
-Há um botão **Adicionar membro** para incluir novas pessoas.
+Use os botões para aprovar reservas que precisam, sentar clientes na mesa, marcar quem não veio, editar ou cancelar reservas.
 {% endstep %}
 
 {% step %}
-### Editar um membro da equipe
+### Configurar as reservas
 
-Clique em **Editar** ao lado do membro para abrir a página dele.
+No painel da loja, vá em **Reservas** → aba **Configurações**.
 
-Lá você pode:
+Ligue ou desligue a página de reservas, configure os turnos e horários disponíveis, escolha como contar a lotação (por lugares ou mesas), e defina regras como aprovação para grupos grandes.
 
-- Alterar o papel (proprietário, gerente, atendente, cozinha).
-- Ajustar até 10 áreas de acesso no painel para essa pessoa.
-- Marcar até 5 tipos de avisos que ela deve receber pelo WhatsApp.
-- Cadastrar ou alterar o número de WhatsApp para avisos.
-- Salvar as alterações com o botão **Salvar alterações**.
-- Remover o acesso do membro com o botão **Remover acesso**.
+Configure o sinal por PIX online, com valor, cobrança por pessoa, prazo de validade e devolução em caso de cancelamento.
 
+Conecte a Google Agenda da loja para que as reservas confirmadas apareçam automaticamente.
+
+Bloqueie datas específicas para não aceitar reservas.
 {% endstep %}
 
 {% step %}
-### Ver a contagem de produtos para delivery no cardápio
+### Página pública para o cliente
 
-No menu **Mesas e Comandas**, abra a tela **Cardápio**.
+Abra no navegador a URL pública da sua loja, por exemplo: cd.pedita.vip/bella-massa/reservas.
 
-Ao lado da contagem total de produtos no salão, agora aparece a contagem de produtos disponíveis para delivery, facilitando o controle do que está disponível para cada canal.
+O cliente escolhe o número de pessoas, o dia (com os horários disponíveis), o horário, e informa nome, WhatsApp e observação.
 
+Se houver sinal, aparece o valor e o PIX para pagamento, que vence em 15 minutos.
+
+Após reservar, o cliente recebe um link para acompanhar a reserva, adicionar ao Google Agenda e cancelar se desejar.
 {% endstep %}
 
 {% step %}
-### Link do cardápio renovado após 6 horas
+### Bot do WhatsApp
 
-Quando o cliente volta a pedir o cardápio pelo WhatsApp depois de 6 horas sem conversa, o link do cardápio enviado é renovado automaticamente, com validade completa de 24 horas.
+Quando o cliente pedir reserva pelo WhatsApp, o bot responde só com o link da página pública para ele reservar.
 
-Isso evita que o cliente receba um link quase expirado e garante que o carrinho do pedido seja mantido.
+Se a loja estiver fechada, o bot inclui o link de reservas na mensagem.
 
-Links com menos de 6 horas continuam sendo reaproveitados para evitar spam.
-
+O lembrete de reserva no WhatsApp permite resposta Sim/Não para confirmar presença.
 {% endstep %}
 {% endstepper %}
 
-<figure><img src="../.gitbook/assets/2026-12-configuracoes-equipe-lista.webp" alt="Lista da equipe na aba Configurações → Equipe" width="720"><figcaption><p>Lista da equipe com papel, WhatsApp, acessos, avisos e situação; botão Adicionar membro.</p></figcaption></figure>
-
-<figure><img src="../.gitbook/assets/2026-12-configuracoes-equipe-membro.webp" alt="Página de edição de membro da equipe" width="720"><figcaption><p>Página do membro com papel, WhatsApp, áreas de acesso, avisos e botões para salvar ou remover acesso.</p></figcaption></figure>
-
 ### O que mudou
 
-* A aba "Pedidos e atendimento" foi renomeada para **Pedidos** e o campo genérico "Avisos à equipe pelo WhatsApp" foi removido.
-* Criada a aba **Equipe** (visível e ativa só para o proprietário; para o gerente aparece desativada com o motivo).
-* Na aba Equipe, você vê a lista completa dos membros com papel, WhatsApp, acessos, avisos e situação.
-* Ao editar um membro, você pode definir o papel, o WhatsApp para avisos, até 10 áreas de acesso e até 5 tipos de avisos individuais.
-* Introduzido o papel novo **Atendente**, com acesso padrão a Pedidos e Atendimento.
-* "Números só para avisos" substituem a lista antiga, permitindo enviar avisos pelo WhatsApp sem dar acesso ao painel.
-* No cardápio das Mesas e Comandas, ao lado da contagem total de produtos no salão, aparece a contagem de produtos disponíveis para delivery.
-* O link do cardápio enviado pelo WhatsApp é renovado automaticamente se o cliente voltar após 6 horas sem conversa, garantindo validade completa e evitando links expirados.
-* O link antigo deixa de funcionar, mas o carrinho do pedido é mantido.
+* Criado o módulo Reservas de mesa, ativado por variável e opção na plataforma.
+* Página pública para o cliente reservar mesa, com escolha de pessoas, dia, horário e dados.
+* Sinal opcional por PIX online, com prazo de 15 minutos para pagamento.
+* Página da reserva com status, PIX do sinal, botão para adicionar ao Google Agenda e cancelamento.
+* Agenda no painel da loja para aprovar, editar, sentar, marcar não veio e cancelar reservas.
+* Configurações para turnos, lotação, aprovação, sinal, lembrete e Google Agenda.
+* Bot do WhatsApp responde com o link da página de reservas, sem custo de IA.
+* Mensagens fixas no grupo "Reservas de mesa" para avisos da plataforma.
 
 ***
 
